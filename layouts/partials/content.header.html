@@ -33,6 +33,9 @@
     {{- end }}
 
     <span class="tags">
+    {{- if and .Params.tags (ne .Params.markdowndownload false) (.OutputFormats.Get "markdown") -}}
+    &nbsp;&bull;&nbsp;
+    {{- end -}}
     {{- range .Params.tags -}}
     <a href="{{ "/tags/" | absURL }}{{ . | urlize }}">{{ . }}</a>&nbsp;
     {{- end -}}
